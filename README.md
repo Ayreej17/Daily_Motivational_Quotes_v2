@@ -2,7 +2,7 @@
 
 A lightweight, static web application that delivers random motivational and programming quotes at the click of a button, complete with one-click clipboard copying.
 
-**Live Demo:** [View Live Site](https://your-live-link-here.vercel.app)
+**Live Demo:** [View Live Site](https://dailymotivationalquotes.vercel.app/)
 
 ## Project Structure
 ```text
