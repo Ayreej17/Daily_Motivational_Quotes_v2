@@ -5,119 +5,39 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Daily Motivational Quotes</title>
     <link rel="stylesheet" type="text/css" href="css/style.css">
-    <style>
-        .content{
-            background: #ffffff;
-            /*padding: 28px 24px;*/
-            border-radius: 14px;
-            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
-            width: 100%;
-            max-width: 560px;
-            text-align: center;
-            height: fit-content;
-            }
-        .quotes-screen{
-            font-weight: normal;
-            font-size: 1rem;
-            line-height: 1.5;
-            background: #E0EDFF;
-            padding: 16px;
-            margin: 12px auto;
-            border-radius: 14px;
-            border-left: 4px solid #1a5492;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
-            max-width: 700px;
-            height: fit-content;
-            }
-        h1{
-            color: black;
-            text-align: center;
-            font-family: system-ui, -apple-system, sans-serif;
-            margin-top: 0px; margin-bottom: 4px;
-            margin-left: auto; margin-right: auto;
-            border-radius: 8px;
-            width: 100%;
-            max-width: 560px;
-        }
-        .quotes-screen h2{
-            display: flex;
-            color: black;
-            text-align: center;
-            margin-top: 0px; margin-bottom: 4px;
-            margin-left: auto; margin-right: auto;
-            border-radius: 8px;
-            max-width: fit-content;
-        }
-        #quote-text {
-            padding-top: 8px;
-            font-family: Georgia, "Times New Roman", serif;
-            font-weight: normal;
-            line-height: 1.5;
-            font-size: 20px;
-        }
-        #quote-btn {
-            min-width: 210px;
-            justify-content: center;
-            font-size: 16px;
-            display: flex;
-            margin: 8px auto;
-            background: #1a5492;
-            color: white;
-            padding: 12px 16px;
-            border: none;
-            border-radius: 8px;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
-            cursor: pointer;
-            width: fit-content;
-            flex-direction: row;
-            max-width: fit-content;
-            gap: 4px;
-        }
-        #quote-btn:hover {
-            background: #133e6c;
-        }
-        #quote-btn img {
-            filter: brightness(0) invert(1);
-        }
-        #copy-quote {
-            min-width: 210px;
-            justify-content: center;
-            background:  #e2e8f0;
-            font-size: 16px;
-            display: flex;
-            flex-direction: row;
-            max-width: fit-content;
-            color:black;
-            gap: 4px;
-            align-items: center;
-            margin: 8px auto; border: 1px solid #d8d4e8;
-            border-radius: 8px;
-            padding: 10px 16px;
-            cursor: pointer;
-        }
-        #copy-quote:hover{
-            background:#cbd5e1;
-        }
-        footer a{
-            text-decoration: underline;
-        }
-    </style>
+    <link rel="icon" href="Icons/pencil.svg" type="image/svg+xml">
 </head>
     <body>
+        <div id="welcome-screen" class="welcome-overlay hidden">
+          <div class="welcome-card">
+            <h2>Welcome to Daily Motivational Quotes<span id="welcome-username"></span>.</h2>
+            <p>One focused quote each day to keep you building, learning, and moving forward.</p>
+            <input id="user-name-input" type="text" placeholder="Enter your username...">
+            <button id="enter-btn">Get Started</button>
+          </div>
+        </div>
+
         <h1>Daily Motivational Quotes
             <img src="Icons/pencil.svg" alt="Logo" width="24" height="24">
         </h1>
         <div class="content">
+            <div class="card-header">
+                <span id="current-date"></span>
+            </div>
                 <div class="quotes-screen">
-                    <h2> Welcome!</h2>
+                    <div class="card-header">
+                        <span id="quote-status">Ready</span>
+                    </div>
+                    <h2>Welcome to today's quote<span id="username"></span>.</h2>
                     <p id="quote-text">Click the button below for your quote!</p>
+                    <button id="copy-quote">
+                        <span id="copy-label">Copy to clipboard</span>
+                        <img src="Icons/copy-alt.svg" alt="" width="14" height="14">
+                    </button>
                 </div>
-            <button type='button' id="quote-btn">Quote of the Day
-                <img src="Icons/scroll-document-story.svg" alt="null" width="20" height="20"></button>
-            <button type="button" id="copy-quote">
-                <span id="btn-label">Copy to clipboard</span>
-                <img src="Icons/copy-alt.svg" alt="Copy" width="24" height="24">
-            </button>
+                <button type='button' id="quote-btn">
+                    <span id="quote-btn-label">Quote of the Day</span>
+                    <img src="Icons/scroll-document-story.svg" alt="" width="20" height="20"></button>
         </div>
     <footer>
         &copy; 2026 Daily Motivational Quotes. Created by <a href="https://github.com/Ayreej17" target="_blank">Ayreej17</a>.
