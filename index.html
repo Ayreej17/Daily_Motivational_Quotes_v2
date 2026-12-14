@@ -2,10 +2,11 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Daily Motivational Quotes</title>
-    <link rel="stylesheet" type="text/css" href="css/style.css">
-    <link rel="icon" href="Icons/pencil.svg" type="image/svg+xml">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="One focused motivational quote each day to keep you building, learning, and moving forward.">
+        <title>Daily Motivational Quotes</title>
+        <link rel="stylesheet" type="text/css" href="css/style.css">
+        <link rel="icon" href="Icons/pencil.svg" type="image/svg+xml">
 </head>
     <body>
         <div id="welcome-screen" class="welcome-overlay hidden">
@@ -20,24 +21,49 @@
         <h1>Daily Motivational Quotes
             <img src="Icons/pencil.svg" alt="Logo" width="24" height="24">
         </h1>
-        <div class="content">
+        <div class="content loading">
             <div class="card-header">
                 <span id="current-date"></span>
+                <div class="dropdown">
+                    <button type="button" class="menu-button" aria-expanded="false">
+                        <img src="Icons/menu-burger.svg" alt="Menu" width="24" height="24">
+                    </button>
+                    <div class="dropdown-menu">
+                    <ul>
+                        <li>
+                            <button type="button" id="change-user">
+                                <img src="Icons/user-pen.svg" alt="change-user" width="20" height="20">Change Username
+                            </button>
+                        </li>
+                        <li>
+                            <button type="button" id="favorites">
+                                <img src="Icons/star.svg" alt="star" width="20" height="20">Favorites
+                            </button>
+                        </li>
+                        <li>
+                            <button type="button" id="add-quote">
+                             <img src="Icons/plus.svg" alt="change-user" width="20" height="20">Add Quote
+                            </button>
+                        </li>
+                    </ul>
+                    </div>
+                </div>
             </div>
                 <div class="quotes-screen">
                     <div class="card-header">
                         <span id="quote-status">Ready</span>
+                        <span id="streak-count">Streak 🔥</span>
                     </div>
-                    <h2>Welcome to today's quote<span id="username"></span>.</h2>
-                    <p id="quote-text">Click the button below for your quote!</p>
+                    <h2 id="welcome-label">Welcome to today's quote<span id="username"></span>.</h2>
+                    <p id="quote-text" aria-live="polite">Click the button below for your quote!</p>
                     <button id="copy-quote">
                         <span id="copy-label">Copy to clipboard</span>
-                        <img src="Icons/copy-alt.svg" alt="" width="14" height="14">
+                        <img src="Icons/copy-alt.svg" alt="copy-button" width="14" height="14">
                     </button>
                 </div>
                 <button type='button' id="quote-btn">
                     <span id="quote-btn-label">Quote of the Day</span>
-                    <img src="Icons/scroll-document-story.svg" alt="" width="20" height="20"></button>
+                    <img src="Icons/scroll-document-story.svg" alt="quote-button" width="20" height="20"></button>
         </div>
     <footer>
         &copy; 2026 Daily Motivational Quotes. Created by <a href="https://github.com/Ayreej17" target="_blank">Ayreej17</a>.
