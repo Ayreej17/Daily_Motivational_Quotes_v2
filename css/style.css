@@ -17,7 +17,7 @@ body {
 
 h1 {
     text-align: center;
-    color: #0f172a;
+    color: #0f294a;
     margin: 0 auto;
     font-size: clamp(1.35rem, 5.2vw, 2rem);
     display: flex;
@@ -27,10 +27,13 @@ h1 {
     width: 100%;
     max-width: 560px;
 }
+h1 img {
+    filter: invert(14%) sepia(42%) saturate(2136%) hue-rotate(192deg) brightness(92%) contrast(96%);
+}
 
 h2 {
     text-align: center;
-    color: #050505;
+    color: #0f294a;
     margin: 0;
 }
 
@@ -38,8 +41,8 @@ a {
     text-decoration: none;
 }
 
-/* Welcome Overlay & Card */
-.welcome-overlay {
+.welcome-overlay,
+.change-username-overlay {
     position: fixed;
     inset: 0;
     background: linear-gradient(135deg, #c7d2fe 0%, #dbeafe 100%);
@@ -51,13 +54,15 @@ a {
     transition: opacity 0.35s ease, visibility 0.35s ease;
 }
 
-.welcome-overlay.hidden {
+.welcome-overlay.hidden,
+.change-username-overlay.hidden {
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
 }
 
-.welcome-card {
+.welcome-card,
+.change-username-card {
     background: white;
     padding: 28px 24px;
     border-radius: 12px;
@@ -68,30 +73,57 @@ a {
     flex-direction: column;
     gap: 14px;
 }
+.welcome-card p,
+.change-username-card p {
+    color: #0f294a;
+    margin: 0;
+}
 
-#user-name-input {
+#user-name-input,
+#change-username-input {
     padding: 12px;
     font-size: 16px;
     border: 1.5px solid #cbd5e1;
     border-radius: 8px;
 }
 
-#enter-btn {
-    background-color: #1d4ed8;
+#enter-btn,
+#change-username-btn {
+    background-color: #1a5492;
     color: white;
     border: none;
     padding: 10px 18px;
-    border-radius: 6px;
+    border-radius: 8px;
     font-size: 16px;
+    font-weight: 600;
     cursor: pointer;
 }
-
-#enter-btn:hover {
-    background-color: #1e40af;
+#enter-btn:hover,
+#change-username-btn:hover {
+    background-color: #133e6c;
+}
+#cancel-username-btn {
+    background-color: #e2e8f0;
+    color: #475569;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    flex: 1;
 }
 
-/* Main Dashboard Card */
+#cancel-username-btn:hover {
+    background-color: #cbd5e1;
+}
+
+#change-username-btn {
+    flex: 2;
+}
+
 .content {
+    display: none;
     background: #ffffff;
     padding: 14px;
     margin-top: 8px;
@@ -115,19 +147,19 @@ a {
     justify-content: space-between;
     align-items: center;
     width: 100%;
-    margin-bottom: 12px;
+    margin-bottom: 16px;
 }
 
 .card-header #current-date {
-    color: black;
-    font-size: 0.88rem;
+    color: #475569;
+    font-size: 0.95rem;
     font-weight: 600;
 }
 
 .card-header #quote-status {
     background: rgba(26, 84, 146, 0.12);
     color: #1a5492;
-    padding: 2px 10px;
+    padding: 0 10px;
     border-radius: 999px;
     font-weight: 600;
 }
@@ -135,11 +167,34 @@ a {
 .card-header #streak-count {
     background: lightgreen;
     color: #475569;
-    padding: 2px 10px;
+    padding: 0 10px;
     margin-left: 4px;
     margin-right: auto;
     border-radius: 999px;
     font-weight: 600;
+}
+
+.card-header #add-to-favorites {
+    display: none;
+    background: none;
+    border: none;
+    padding: 0 4px;
+    transition: transform 0.2s ease;
+    margin-right: 0;
+    border-radius: 999px;
+}
+
+.card-header #add-to-favorites:hover {
+    cursor: pointer;
+    transform: scale(1.2);
+}
+
+.card-header #add-to-favorites img {
+    filter: invert(31%) sepia(93%) saturate(1956%) hue-rotate(213deg) brightness(60%) contrast(92%);
+}
+
+.card-header #add-to-favorites.is-favorited img {
+    filter: invert(75%) sepia(68%) saturate(1089%) hue-rotate(359deg) brightness(96%) contrast(94%);
 }
 
 /* Quote Box */
@@ -161,20 +216,35 @@ a {
 }
 
 .quotes-screen h2 {
-    color: black;
+    color: #0f294a;
     text-align: center;
     font-size: clamp(1.1rem, 4.5vw, 1.4rem);
     line-height: 1.35;
     width: 100%;
-    margin: 0 auto 4px;
+    margin: 4px auto;
 }
 
 #quote-text {
+    color: #0f172a;
     padding-top: 8px;
     font-family: Georgia, "Times New Roman", serif;
     font-weight: normal;
     line-height: 1.5;
     font-size: 20px;
+}
+@keyframes quoteReveal {
+    0% {
+        opacity: 0;
+        transform: translateY(10px) scale(0.98);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+#quote-text.reveal {
+    animation: quoteReveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 /* Buttons */
@@ -196,10 +266,6 @@ a {
     width: fit-content;
 }
 
-#quote-btn:hover {
-    background: #133e6c;
-}
-
 #quote-btn:hover:not(:disabled) {
     background: #133e6c;
 }
@@ -214,12 +280,14 @@ a {
     font: inherit;
     gap: 5px;
     margin-left: auto;
+    margin-bottom: 0;
     background: none;
     border: none;
     padding: 4px 8px;
-    border-radius: 8px;
-    color: black;
+    border-radius: 6px;
+    color: #0f172a;
     font-size: 0.8rem;
+    font-weight: 500;
     transition: background-color 0.25s ease;
     cursor: pointer;
 }
@@ -231,6 +299,7 @@ a {
 /* Footer */
 footer {
     text-align: center;
+    color: #0f172a;
     border-radius: 8px;
     font-family: 'Courier New', Courier, monospace;
     font-size: 14px;
@@ -243,11 +312,13 @@ footer a {
 /* Keyboard accessibility focus ring */
 button:focus-visible,
 input:focus-visible,
+textarea:focus-visible,
 a:focus-visible {
     outline: 2px solid #1a5492;
     outline-offset: 2px;
 }
 
+/* Dropdown Menu */
 .dropdown {
     position: relative;
     display: inline-block;
@@ -262,24 +333,32 @@ a:focus-visible {
     cursor: pointer;
 }
 
-.dropdown .menu-button:focus-visible {
+.dropdown .menu-button img {
+    display: block;
+    filter: invert(31%) sepia(93%) saturate(1956%) hue-rotate(213deg) brightness(50%) contrast(80%);
+    transition: transform 0.3s ease;
+}
+
+.dropdown .menu-button:focus-visible,
+.dropdown .menu-button.active {
     background-color: #1a5492;
-    color: #ffffff;
     outline: none;
 }
 
-.dropdown .menu-button.active {
-    background-color: #1a5492;
-    color: #ffffff;
-    border-radius: 8px;
+.dropdown .menu-button:focus-visible img,
+.dropdown .menu-button.active img {
+    filter: brightness(0) invert(1);
 }
 
+.dropdown .menu-button:hover img {
+    transform: scale(1.2);
+}
 
 .dropdown-menu {
     display: none;
     position: absolute;
-    top: calc(100% + 6px); /* Drops cleanly 6px below the burger button */
-    right: 0;              /* Aligns the right edge flush with the burger button */
+    top: calc(100% + 6px);
+    right: 0;
     min-width: 190px;
     background-color: #ffffff;
     border: 1px solid #cbd5e1;
@@ -315,8 +394,232 @@ a:focus-visible {
     cursor: pointer;
     transition: background-color 0.2s ease;
 }
+.dropdown-menu li button img{
+    filter: invert(31%) sepia(93%) saturate(1956%) hue-rotate(213deg) brightness(50%) contrast(80%);
+}
 
 .dropdown-menu li button:hover {
     background-color: rgba(26, 84, 146, 0.15);
+    color: #0f172a;
     font-weight: 600;
+}
+
+.favorite-content,
+.your-quotes-content {
+    display: none;
+    background: #ffffff;
+    padding: 14px;
+    margin-top: 8px;
+    margin-bottom: 0;
+    border-radius: 14px;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+    width: 100%;
+    max-width: 560px;
+    text-align: center;
+    height: fit-content;
+}
+
+.favorite-content.hidden,
+.your-quotes-content.hidden {
+    visibility: hidden;
+    opacity: 0;
+}
+
+#favorites-screen .card-header,
+#your-quotes-screen .card-header {
+    margin-bottom: 10px;
+}
+
+#favorites-screen .card-header h3,
+#your-quotes-screen .card-header h3 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    font-size: 1rem;
+    color: #475680;
+}
+
+#close-favorites-btn,
+#close-your-quotes-btn {
+    color: #475569;
+    background: none;
+    border: none;
+    padding: 6px 12px;
+    margin: 0;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+}
+
+#close-favorites-btn:hover,
+#close-your-quotes-btn:hover {
+    background-color: rgba(26, 84, 146, 0.12);
+    border-radius: 6px;
+}
+
+#favorites-screen .card-header h3 img {
+    filter: invert(75%) sepia(68%) saturate(1089%) hue-rotate(359deg) brightness(96%) contrast(94%);
+}
+
+#close-favorites-btn img,
+#close-your-quotes-btn img,
+#your-quotes-screen .card-header h3 img {
+    filter: invert(31%) sepia(93%) saturate(1956%) hue-rotate(213deg) brightness(50%) contrast(80%);
+}
+
+
+.add-quote-form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.add-quote-form textarea,
+.add-quote-form input {
+    padding: 10px 12px;
+    font-size: 0.9rem;
+    font-family: inherit;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    width: 100%;
+    resize: vertical;
+}
+
+.form-row {
+    display: flex;
+    gap: 8px;
+}
+
+#save-quote-btn {
+    background-color: #1a5492;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+#save-quote-btn:hover {
+    background-color: #133e6c;
+}
+
+.scrollable-list {
+    overflow-y: auto;
+}
+
+#favorites-list,
+#custom-quotes-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    width: 100%;
+    max-height: 220px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#favorites-list li,
+#custom-quotes-list li {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    background: transparent;
+    padding: 0;
+    font-size: 0.9rem;
+    color: #0f172a;
+}
+
+.favorites-screen {
+    font-weight: normal;
+    font-size: 1rem;
+    line-height: 1.5;
+    background: #E0EDFF;
+    padding: 10px 14px 14px 16px;
+    width: 100%;
+    border-radius: 14px;
+    border-left: 4px solid #1a5492;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+}
+
+.remove-fav-btn {
+    align-self: flex-start;
+    padding: 2px 6px;
+    margin-bottom: 2px;
+    background: none;
+    border: none;
+    color: #dc2626;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.remove-fav-btn:hover {
+    background-color: rgba(220, 38, 38, 0.12);
+}
+
+#favorites-list li.empty-fav,
+#custom-quotes-list li.empty-fav {
+    align-items: center;
+    text-align: center;
+    color: #64748b;
+    font-style: italic;
+    padding: 20px 12px;
+}
+
+/* Prevent long quotes or headings from overflowing narrow boxes */
+h1,
+#quote-text,
+.favorite-quotes {
+    overflow-wrap: break-word;
+    word-break: break-word;
+}
+
+/* Fix ultra-narrow screens (e.g. 250px - 360px) */
+@media (max-width: 360px) {
+    body {
+        padding: 10px;
+    }
+
+    .content,
+    .favorite-content,
+    .your-quotes-content {
+        padding: 12px;
+    }
+
+    .card-header {
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    #quote-btn {
+        min-width: 0;
+        width: 100%;
+        font-size: 0.9rem;
+        padding: 10px 12px;
+    }
+
+    .form-row {
+        flex-direction: column;
+    }
+
+    #save-quote-btn {
+        width: 100%;
+    }
 }

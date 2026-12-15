@@ -1,13 +1,14 @@
-# Daily Motivational Quotes
+# Daily Motivational Quotes ✏️
 
-A lightweight, static web application that delivers random motivational and programming quotes at the click of a button, complete with one-click clipboard copying.
+A lightweight, mobile-first daily quote web app built with HTML, CSS, and Vanilla JavaScript.
 
 ## Features
-- **Daily Welcome Screen:** Greets you once per day and remembers your name across visits using `localStorage`.
-- **One Quote Per Day Lock:** Claims one random quote per day and automatically locks until the next day (`Claimed` status).
-- **One-Click Copy:** Copy your daily quote directly to your clipboard with instant visual feedback.
-- **Responsive Design:** Adapts cleanly across desktop and mobile viewports.
-- 
+- **One-a-Day Quote Lock:** Limits users to one random quote per calendar day using `localStorage`.
+- **Daily Streak Tracker:** Tracks consecutive daily visits (`Streak: X 🔥`) and resets if a day is missed.
+- **Favorites Collection:** Save, view, and remove favorite quotes.
+- **Custom Quotes ("Your Quotes"):** Add personal quotes with optional authors that merge directly into the daily random pool.
+- **One-Click Copy:** Copy the daily quote straight to the clipboard.
+
 **Live Demo:** [View Live Site](https://dailymotivationalquotes.vercel.app/)
 
 ## Project Structure
@@ -21,5 +22,12 @@ A lightweight, static web application that delivers random motivational and prog
 │   └── quotes.json
 └── Icons/
     ├── copy-alt.svg
+    ├── drawer-alt.svg
+    ├── menu-burger.svg
     ├── pencil.svg
-    └── scroll-document-story.svg
+    ├── scroll-document-story.svg
+    ├── star-active.svg
+    ├── star.svg
+    ├── user-logout.svg
+    ├── user-pen.svg
+    └── user-writer.svg

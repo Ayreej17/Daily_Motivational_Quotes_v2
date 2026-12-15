@@ -13,8 +13,18 @@
           <div class="welcome-card">
             <h2>Welcome to Daily Motivational Quotes<span id="welcome-username"></span>.</h2>
             <p>One focused quote each day to keep you building, learning, and moving forward.</p>
-            <input id="user-name-input" type="text" placeholder="Enter your username...">
+            <input id="user-name-input" type="text" maxlength="24" placeholder="Enter your username...">
             <button id="enter-btn">Get Started</button>
+          </div>
+        </div>
+        <div id="change-username-screen" class="change-username-overlay hidden">
+          <div class="change-username-card">
+            <p>Input your new username.</p>
+            <input id="change-username-input" type="text" maxlength="24" placeholder="Enter your username...">
+            <div class="form-row">
+                <button id="cancel-username-btn" type="button">Cancel</button>
+                <button id="change-username-btn" type="button">Change username</button>
+            </div>
           </div>
         </div>
 
@@ -41,8 +51,8 @@
                             </button>
                         </li>
                         <li>
-                            <button type="button" id="add-quote">
-                             <img src="Icons/plus.svg" alt="change-user" width="20" height="20">Add Quote
+                            <button type="button" id="your-quotes-btn">
+                                <img src="Icons/user-writer.svg" alt="your-quotes" width="20" height="20">Your Quotes
                             </button>
                         </li>
                     </ul>
@@ -53,6 +63,9 @@
                     <div class="card-header">
                         <span id="quote-status">Ready</span>
                         <span id="streak-count">Streak 🔥</span>
+                        <button type="button" id="add-to-favorites">
+                            <img src="Icons/star.svg" alt="add to favorites" width="20" height="20">
+                        </button>
                     </div>
                     <h2 id="welcome-label">Welcome to today's quote<span id="username"></span>.</h2>
                     <p id="quote-text" aria-live="polite">Click the button below for your quote!</p>
@@ -65,8 +78,50 @@
                     <span id="quote-btn-label">Quote of the Day</span>
                     <img src="Icons/scroll-document-story.svg" alt="quote-button" width="20" height="20"></button>
         </div>
+        <div class="favorite-content hidden">
+            <div id="favorites-screen">
+                <div class="card-header">
+                    <h3>Your Favorites
+                        <img src="Icons/star-active.svg" alt="Star" width="18" height="18">
+                    </h3>
+                    <button id="close-favorites-btn" type="button">Close
+                        <img src="Icons/user-logout.svg" width="12" height="12" alt="X">
+                    </button>
+                </div>
+                <div class="scrollable-list">
+                    <button id="template-btn" class="remove-fav-btn" type="button" hidden>
+                        Remove
+                    </button>
+                    <ul id="favorites-list"></ul>
+                </div>
+            </div>
+        </div>
+        <div class="your-quotes-content hidden">
+            <div id="your-quotes-screen">
+                <div class="card-header">
+                    <h3>Your Quotes
+                        <img src="Icons/drawer-alt.svg" alt="Drawer" width="18" height="18">
+                    </h3>
+                    <button id="close-your-quotes-btn" type="button">Close
+                        <img src="Icons/user-logout.svg" width="12" height="12" alt="X">
+                    </button>
+                </div>
+
+                <div class="add-quote-form">
+                    <textarea id="new-quote-input" rows="2" placeholder="Write a motivational quote..."></textarea>
+                    <div class="form-row">
+                        <input id="new-author-input" type="text" placeholder="Author (optional)">
+                        <button id="save-quote-btn" type="button">Add</button>
+                    </div>
+                </div>
+
+                <div class="scrollable-list">
+                    <ul id="custom-quotes-list"></ul>
+                </div>
+            </div>
+        </div>
     <footer>
-        &copy; 2026 Daily Motivational Quotes. Created by <a href="https://github.com/Ayreej17" target="_blank">Ayreej17</a>.
+        &copy; 2026 Daily Motivational Quotes. Created by <a rel="noopener noreferrer" href="https://github.com/Ayreej17" target="_blank">Ayreej17</a>.
     </footer>
     <script src="js/app.js"></script>
 </body>
